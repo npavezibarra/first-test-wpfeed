@@ -2,23 +2,26 @@
 //  ContentView.swift
 //  WPFeed
 //
-//  Created by Nicolás Pavez on 15-09-25.
-//
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            WPPostsView()
+                .tabItem {
+                    Label("Noticias", systemImage: "newspaper")
+                }
+
+            BooksView()
+                .tabItem {
+                    Label("Libros", systemImage: "book")
+                }
         }
-        .padding()
     }
 }
 
 #Preview {
     ContentView()
 }
+

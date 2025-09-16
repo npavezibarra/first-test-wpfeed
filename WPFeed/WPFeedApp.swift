@@ -11,7 +11,7 @@ import SwiftUI
 struct WPFeedApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            WPPostsView()   // <- our WP feed as the root view
         }
     }
 }
