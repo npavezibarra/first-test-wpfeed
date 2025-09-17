@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		71FBE2A32E7A353100860037 /* ReadLog.txt in Resources */ = {isa = PBXBuildFile; fileRef = 71FBE2A22E7A352300860037 /* ReadLog.txt */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		713E4A7E2E78682100D2CBBE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,11 +31,25 @@
 		713E4A6F2E78681F00D2CBBE /* WPFeed.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WPFeed.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		713E4A7D2E78682100D2CBBE /* WPFeedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WPFeedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		713E4A872E78682100D2CBBE /* WPFeedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WPFeedUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		71FBE2A22E7A352300860037 /* ReadLog.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = ReadLog.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		71FBE2A12E7A071200860037 /* Exceptions for "WPFeed" folder in "WPFeed" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 713E4A6E2E78681F00D2CBBE /* WPFeed */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		713E4A712E78681F00D2CBBE /* WPFeed */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				71FBE2A12E7A071200860037 /* Exceptions for "WPFeed" folder in "WPFeed" target */,
+			);
 			path = WPFeed;
 			sourceTree = "<group>";
 		};
@@ -75,6 +93,7 @@
 		713E4A662E78681F00D2CBBE = {
 			isa = PBXGroup;
 			children = (
+				71FBE2A22E7A352300860037 /* ReadLog.txt */,
 				713E4A712E78681F00D2CBBE /* WPFeed */,
 				713E4A802E78682100D2CBBE /* WPFeedTests */,
 				713E4A8A2E78682100D2CBBE /* WPFeedUITests */,
@@ -212,6 +231,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				71FBE2A32E7A353100860037 /* ReadLog.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -393,6 +413,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WPFeed/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -430,6 +451,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WPFeed/Info.plist;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;

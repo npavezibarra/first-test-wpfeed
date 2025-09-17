@@ -1,0 +1,74 @@
+📝 Problema con Local y las URLs
+1. Primer intento: localhost y 127.0.0.1
+
+En el código (WPAPI.swift) pusimos la URL de la API como http://127.0.0.1:10013/....
+
+El simulador de iOS no puede ver el localhost de tu Mac. Para el simulador, 127.0.0.1 apunta al propio simulador, no a tu máquina anfitriona.
+👉 Resultado: ERR_CONNECTION_REFUSED.
+
+2. Usar la IP de la red (192.168.x.x)
+
+Hicimos ifconfig y encontramos tu IP en la red local: 192.168.4.115.
+
+Probamos con:
+
+http://192.168.4.115:10013/wp-json/politeia/v1/books
+
+
+Esto tampoco funcionó porque Local no expone directamente WordPress en la red. El puerto (10013, 10063, etc.) está solo para Nginx/PHP dentro del contenedor de Local y no es accesible desde fuera.
+👉 Resultado: Safari y el simulador tampoco podían abrir la URL.
+
+3. Descubrir cómo funciona Local
+
+Revisamos los archivos de configuración en ~/Library/Application Support/Local/run/.../router/nginx/conf/.
+
+Encontramos route.nupoliteia.local.conf que mostraba:
+
+server_name nupoliteia.local *.nupoliteia.local;
+proxy_pass http://127.0.0.1:10063;
+
+
+Es decir:
+
+Local levanta un router Nginx.
+
+Ese router escucha en nupoliteia.local y reenvía al contenedor en 127.0.0.1:10063.
+
+4. Verificar el dominio .local
+
+Vimos que Local edita el archivo /etc/hosts y agrega:
+
+192.168.4.115   nupoliteia.local
+
+
+Entonces el dominio correcto es http://nupoliteia.local, no la IP ni el puerto directo.
+
+5. Prueba exitosa
+
+Al abrir en el navegador:
+
+http://nupoliteia.local/wp-json/politeia/v1/books
+
+
+→ Funcionó y devolvió JSON.
+
+Con eso actualizamos WPAPI.swift para usar baseURL = "http://nupoliteia.local".
+
+✅ Solución final
+
+Usar siempre el dominio que crea Local (nupoliteia.local) en vez de 127.0.0.1 o 192.168.x.x.
+
+Confirmar que /etc/hosts tiene esa entrada (Local la gestiona).
+
+En WPAPI.swift quedó:
+
+enum WPAPI {
+    static let baseURL = "http://nupoliteia.local"
+    // ...
+}
+
+
+El simulador de iOS sí puede resolver nupoliteia.local, porque apunta a la IP de tu Mac según /etc/hosts.
+
+📌 En resumen:
+El problema era que tratábamos de acceder a Local con IP o localhost, pero Local expone los sitios únicamente a través de su router y del dominio .local. La solución fue usar http://nupoliteia.local como baseURL.//
